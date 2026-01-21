@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A Special Day for Niyati 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #eaf6ff;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #b3e5ff;
+        }
+
+        .name {
+            color: #7fd1ff;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .countdown {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #9fe6ff;
+        }
+
+        .glow {
+            margin-top: 30px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 198, 255, 0.6);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(0, 198, 255, 0.9);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #bcdff5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>💙 A Happy Day 💙</h1>
+
+        <p>
+            Hey <span class="name">Niyati Gupta</span>,
+        </p>
+
+        <p>
+            This page exists for just one reason —
+            to remind you that tomorrow is special,
+            because <b>you</b> are special.
+        </p>
+
+        <p>
+            May your day be calm, bright,
+            and filled with moments that make you smile ✨
+        </p>
+
+        <div class="countdown" id="countdown">
+            Counting down to tomorrow...
+        </div>
+
+        <button class="glow" onclick="showMessage()">
+            Click for a smile 💫
+        </button>
+
+        <footer>
+            Made with good vibes 💙
+        </footer>
+    </div>
+
+    <script>
+        // Countdown to tomorrow
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date();
+            tomorrow.setHours(24, 0, 0, 0);
+
+            const diff = tomorrow - now;
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("countdown").innerHTML =
+                `⏳ ${hours}h ${minutes}m ${seconds}s to go`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function showMessage() {
+            alert("Hope tomorrow treats you kindly, Niyati 💙");
+        }
+    </script>
+
+</body>
+</html>
